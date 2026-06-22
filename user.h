@@ -9,16 +9,11 @@ class User{
     string matkhau;
     string chucvu;
     public:
-    User();
-    User(string username, string pass, string role){
-        taikhoan=username;
-        matkhau=pass;
-        chucvu=role;
-    }
+    User(string username, string pass, string role);
+    bool baomat(string username, string pass);
     virtual string getRole()=0;
     string getUser() const;
     string getPassWord() const;
     virtual ~User(){}
 };
-
 #endif
