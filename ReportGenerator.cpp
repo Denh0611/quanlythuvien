@@ -30,7 +30,7 @@ void ReportGenerator::generateReport(LibraryManager &manager, string filename)
         {
             file << "Ma sach: " << info.bookId
                  << " | Ma nguoi muon: " << info.borrowerId
-                 << " | Han tra: " << info.dueDate << "\n";
+                 << " | Han tra: " << info.dueDate.toString() << "\n";
         }
     }
 
@@ -47,19 +47,19 @@ void ReportGenerator::generateReport(LibraryManager &manager, string filename)
         {
             file << "Ma sach: " << info.bookId
                  << " | Ma nguoi muon: " << info.borrowerId
-                 << " | Han tra: " << info.dueDate << "\n";
+                 << " | Han tra: " << info.dueDate.toString() << "\n";
         }
     }
 
     // Thong ke tong hop
     file << "\n--- THONG KE TONG HOP ---\n";
     auto stats = manager.getStatistics();
-    file << "Tong so sach:        " << stats.totalBooks << " cuon\n";
-    file << "Sach con trong kho:  " << stats.totalAvailable << " cuon\n";
-    file << "Sach dang duoc muon: " << stats.totalBorrowed << " cuon\n";
-    file << "So nguoi dang muon:  " << stats.activeBorrowers << " nguoi\n";
+    file << "Tong so sach:          " << stats.totalBooks << " cuon\n";
+    file << "Sach con trong kho:    " << stats.totalAvailable << " cuon\n";
+    file << "Sach dang duoc muon:   " << stats.totalBorrowed << " cuon\n";
+    file << "So nguoi dang muon:    " << stats.activeBorrowers << " nguoi\n";
     file << "Nguoi muon nhieu nhat: " << stats.topBorrower << "\n";
-    file << "Tong tien phat thu:  " << stats.totalFine << " VND\n";
+    file << "Tong tien phat thu:    " << stats.totalFine << " VND\n";
 
     file << "\n============================\n";
     file.close();
