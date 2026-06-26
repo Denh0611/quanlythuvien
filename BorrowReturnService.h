@@ -10,10 +10,12 @@ class BorrowReturnService {
 public:
     explicit BorrowReturnService(LibraryManager& manager);
 
-    bool borrowBook(const string& bookId, const string& borrowerId, string& outMessage);
-    bool returnBook(const string& bookId, const string& borrowerId, double& outFine, string& outMessage);
+    bool borrowBook(const std::string& bookId, const std::string& borrowerId, std::string& outMessage);
+    bool returnBook(const std::string& bookId, const std::string& borrowerId, double& outFine, std::string& outMessage);
 private:
     LibraryManager& m_manager;
+    Book* findBook(const string& bookId);
+    Borrower* findBorrower(const string& borrowerId);
 };
 
 #endif 
