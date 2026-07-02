@@ -1,51 +1,66 @@
-#ifndef BOOK_H
-#define BOOK_H
+#ifndef BORROWER_H
+#define BORROWER_H
 
 #include <string>
+#include <vector>
 
-class Book {
+struct Date {
+    int day, month, year;
+    Date() : day(1), month(1), year(2026) {}
+    Date(int d, int m, int y) : day(d), month(m), year(y) {}
+    
+    std::string toString() const {
+        return std::to_string(day) + "/" + std::to_string(month) + "/" + std::to_string(year);
+    }
+};
+
+struct BorrowInfo {
+    std::string bookId;
+    Date borrowDate;
+    Date dueDate;
+    std::string returnDateStr; 
+    double fine;
+
+    BorrowInfo() : returnDateStr(""), fine(0.0) {}
+    BorrowInfo(std::string bId, Date bDate, Date dDate) 
+        : bookId(bId), borrowDate(bDate), dueDate(dDate), returnDateStr(""), fine(0.0) {}
+
+    bool isReturned() const {
+        return !returnDateStr.empty();
+    }
+};
+
+class Borrower {
 private:
     std::string id;
-    std::string title;
-    std::string author;
-    std::string category;
-    std::string publisher;
-    int year;
-    int quantity;
-    int available;
+    std::string name;
+    std::string email;
+    std::string phone;
+    std::vector<BorrowInfo> borrowingHistory;
 
 public:
-    Book();
-    Book(std::string id, std::string title, std::string author, std::string category, 
-         std::string publisher, int year, int quantity);
+    Borrower();
+    Borrower(std::string id, std::string name, std::string email, std::string phone);
 
-    bool borrowCopy();
-    void returnCopy();
-    bool isAvailable() const;
+    bool canBorrow() const; 
+    void addBorrow(const std::string& bookId, const Date& borrowDate, const Date& dueDate);
+    bool returnBorrow(const std::string& bookId, const std::string& returnDate);
+    int getBorrowingCount() const;
 
     std::string getId() const { return id; }
     void setId(const std::string& newId) { id = newId; }
 
-    std::string getTitle() const { return title; }
-    void setTitle(const std::string& t) { title = t; }
+    std::string getName() const { return name; }
+    void setName(const std::string& n) { name = n; }
 
-    std::string getAuthor() const { return author; }
-    void setAuthor(const std::string& a) { author = a; }
+    std::string getEmail() const { return email; }
+    void setEmail(const std::string& e) { email = e; }
 
-    std::string getCategory() const { return category; }
-    void setCategory(const std::string& c) { category = c; }
+    std::string getPhone() const { return phone; }
+    void setPhone(const std::string& p) { phone = p; }
 
-    std::string getPublisher() const { return publisher; }
-    void setPublisher(const std::string& p) { publisher = p; }
-
-    int getYear() const { return year; }
-    void setYear(int y) { year = y; }
-
-    int getQuantity() const { return quantity; }
-    void setQuantity(int q) { quantity = q; }
-
-    int getAvailable() const { return available; }
-    void setAvailable(int a) { available = a; }
+    const std::vector<BorrowInfo>& getBorrowingHistory() const { return borrowingHistory; }
+    std::vector<BorrowInfo>& getBorrowingHistoryRef() { return borrowingHistory; }
 };
 
 #endif 
