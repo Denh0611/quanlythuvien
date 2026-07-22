@@ -1,0 +1,52 @@
+[
+    {
+        "author": "Bjarne Stroustrup",
+        "available": 5,
+        "category": "CNTT",
+        "id": "BK-001",
+        "publisher": "NXB Khoa hoc",
+        "quantity": 5,
+        "title": "C++ Programming",
+        "year": 2023
+    },
+    {
+        "author": "Mark Allen Weiss",
+        "available": 3,
+        "category": "CNTT",
+        "id": "BK-002",
+        "publisher": "NXB Giao duc",
+        "quantity": 3,
+        "title": "Data Structures",
+        "year": 2022
+    },
+    {
+        "author": "Robert C. Martin",
+        "available": 2,
+        "category": "CNTT",
+        "id": "BK-003",
+        "publisher": "NXB Tre",
+        "quantity": 2,
+        "title": "Clean Code",
+        "year": 2021
+    },
+    {
+        "author": "Kernighan & Ritchie",
+        "available": 4,
+        "category": "CNTT",
+        "id": "BK-004",
+        "publisher": "NXB Khoa hoc",
+        "quantity": 4,
+        "title": "The C Programming Language",
+        "year": 2020
+    },
+    {
+        "author": "Scott Meyers",
+        "available": 3,
+        "category": "CNTT",
+        "id": "BK-005",
+        "publisher": "NXB Tre",
+        "quantity": 3,
+        "title": "Effective C++",
+        "year": 2021
+    }
+]
