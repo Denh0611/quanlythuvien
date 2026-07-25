@@ -1,6 +1,8 @@
 #include "storage/DataManager.h"
 #include <fstream>
 #include <iostream>
+#include <QCoreApplication>
+#include <QDir>
 
 using namespace std;
 
@@ -16,6 +18,27 @@ DataManager* DataManager::getInstance() {
     return instance;
 }
 
+static string findProjectRoot() {
+    QDir dir(QCoreApplication::applicationDirPath());
+    for (int i = 0; i < 8; ++i) {
+        if (dir.exists("CMakeLists.txt")) {
+            return dir.absolutePath().toStdString();
+        }
+        if (!dir.cdUp()) break;
+    }
+    // Không tìm thấy CMakeLists.txt (VD: bản build đã đóng gói/deploy)
+    return QCoreApplication::applicationDirPath().toStdString();
+}
+
+static string getDataPath(const string& filename) {
+    static const string projectRoot = findProjectRoot();
+    QDir dir(QString::fromStdString(projectRoot));
+    if (!dir.exists("data")) {
+        dir.mkdir("data");
+    }
+    return dir.filePath(QString::fromStdString("data/" + filename)).toStdString();
+}
+
 void DataManager::loadAllData() {
     loadBooks();
     loadBorrowers();
@@ -23,7 +46,7 @@ void DataManager::loadAllData() {
 }
 
 void DataManager::loadBooks() {
-    ifstream file("data/books.json");
+    ifstream file(getDataPath("books.json"));
     if (!file.is_open()) return;
     json j;
     file >> j;
@@ -43,7 +66,7 @@ void DataManager::loadBooks() {
 }
 
 void DataManager::loadBorrowers() {
-    ifstream file("data/borrowers.json");
+    ifstream file(getDataPath("borrowers.json"));
     if (!file.is_open()) return;
     json j;
     file >> j;
@@ -74,7 +97,7 @@ void DataManager::loadBorrowers() {
 }
 
 void DataManager::loadUsers() {
-    ifstream file("data/users.json");
+    ifstream file(getDataPath("users.json"));
     if (!file.is_open()) return;
     json j;
     file >> j;
@@ -111,7 +134,7 @@ void DataManager::saveBooks() {
         item["available"] = b.getAvailable();
         j.push_back(item);
     }
-    ofstream file("data/books.json");
+    ofstream file(getDataPath("books.json"));
     if (file.is_open()) {
         file << j.dump(4);
     }
@@ -139,7 +162,7 @@ void DataManager::saveBorrowers() {
         item["history"] = history;
         j.push_back(item);
     }
-    ofstream file("data/borrowers.json");
+    ofstream file(getDataPath("borrowers.json"));
     if (file.is_open()) {
         file << j.dump(4);
     }
@@ -154,7 +177,7 @@ void DataManager::saveUsers() {
         item["role"] = u->getRoleStr();
         j.push_back(item);
     }
-    ofstream file("data/users.json");
+    ofstream file(getDataPath("users.json"));
     if (file.is_open()) {
         file << j.dump(4);
     }

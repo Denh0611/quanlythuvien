@@ -51,6 +51,10 @@ public:
     Statistics getStatistics();
 
     void createSampleData();
+
+    // Thêm vào public:
+    bool addUser(User* user);
 };
+
 
 #endif

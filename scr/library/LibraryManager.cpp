@@ -192,3 +192,15 @@ void LibraryManager::createSampleData() {
 
     dataManager->saveAllData();
 }
+
+bool LibraryManager::addUser(User* user) {
+    for (User* u : dataManager->getUsers()) {
+        if (u->getUsername() == user->getUsername()) {
+            return false;
+        }
+    }
+    dataManager->getUsers().push_back(user);
+    dataManager->saveAllData();
+    notifyObservers();
+    return true;
+}
