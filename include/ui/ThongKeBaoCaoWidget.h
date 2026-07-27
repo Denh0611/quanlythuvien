@@ -14,12 +14,19 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include "library/LibraryManager.h"
+#include "patterns/Observer.h"
 
-class ThongKeBaoCaoWidget : public QWidget {
+// Ke thua ca QWidget (Qt) va Observer (design pattern)
+// -> tu dong nhan thong bao khi LibraryManager thay doi du lieu
+class ThongKeBaoCaoWidget : public QWidget, public Observer {
     Q_OBJECT
 
 public:
     explicit ThongKeBaoCaoWidget(LibraryManager& manager, QWidget* cha = nullptr);
+    ~ThongKeBaoCaoWidget();
+
+    // Observer interface: duoc goi tu dong khi bat ky du lieu nao thay doi
+    void update() override;
 
 public slots:
     void chuyenTabTongQuan();

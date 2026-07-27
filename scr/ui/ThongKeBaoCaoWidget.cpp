@@ -9,6 +9,28 @@ ThongKeBaoCaoWidget::ThongKeBaoCaoWidget(LibraryManager& manager, QWidget* cha)
     : QWidget(cha), quanLy(manager)
 {
     thietLapGiaoDien();
+    // Dang ky lam Observer cua LibraryManager
+    // -> moi khi co thao tac them/xoa/muon/tra sach, widget se tu cap nhat
+    quanLy.attach(this);
+}
+
+ThongKeBaoCaoWidget::~ThongKeBaoCaoWidget() {
+    // Huy dang ky khi widget bi destroy, tranh dangling pointer
+    quanLy.detach(this);
+}
+
+// Goi tu dong boi LibraryManager::notifyObservers()
+// sau moi thao tac thay doi du lieu
+void ThongKeBaoCaoWidget::update() {
+    // Chi lam moi tab dang hien thi, khong lam moi ca 4 tab
+    // -> hieu nang tot hon
+    int chiSoHienTai = vungNoi ? vungNoi->currentIndex() : 0;
+    switch (chiSoHienTai) {
+        case 0: capNhatTongQuan();     break;
+        case 1: capNhatBangDangMuon(); break;
+        case 2: capNhatBangQuaHan();   break;
+        default: break;
+    }
 }
 
 // ─────────────────────────────────────────────────────────────
