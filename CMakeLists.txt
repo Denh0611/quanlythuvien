@@ -41,6 +41,7 @@ set(CORE_SOURCES
     scr/ui/ThanhTimKiem.cpp
     scr/ui/TheChucNang.cpp
     scr/ui/AddUserDialog.cpp
+    scr/ui/MuonTraSachWidget.cpp
 )
 
 set(CORE_HEADERS
@@ -67,6 +68,7 @@ set(CORE_HEADERS
     include/ui/ThanhTimKiem.h
     include/ui/TheChucNang.h
     include/ui/AddUserDialog.h
+    scr/ui/MuonTraSachWidget.h 
 )
 
 set(EXTRA_FILES
