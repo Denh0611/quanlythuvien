@@ -69,7 +69,7 @@ set(CORE_HEADERS
     include/ui/ThanhTimKiem.h
     include/ui/TheChucNang.h
     include/ui/AddUserDialog.h
-    scr/ui/MuonTraSachWidget.h 
+    include/ui/MuonTraSachWidget.h
     include/ui/ThongKeBaoCaoWidget.h
 )
 

@@ -1,5 +1,6 @@
 #include "ui/ThongKeBaoCaoWidget.h"
 #include "services/ReportGenerator.h"
+#include <QHeaderView>
 #include <QDateTime>
 #include <QStandardPaths>
 #include <QDir>
