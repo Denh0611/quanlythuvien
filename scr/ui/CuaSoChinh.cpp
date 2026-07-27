@@ -40,11 +40,19 @@ void CuaSoChinh::thietLapGiaoDien() {
     bangDieuHuong->setMinimumWidth(280);
     bangDieuHuong->setMaximumWidth(280);
 
+    // Khu vực nội dung (stacked: dashboard + các widget chức năng)
+    vungChucNang = new QStackedWidget(this);
+    vungChucNang->setStyleSheet("background-color: #F3F4F6;");
+
     QString tenTaiKhoan = QString::fromStdString(nguoiDungHienTai->getUsername());
     bangDieuKhien = new BangDieuKhien(tenTaiKhoan, this);
+    widgetThongKe = new ThongKeBaoCaoWidget(quanLyThuVien, this);
+
+    vungChucNang->addWidget(bangDieuKhien); // index 0: dashboard mặc định
+    vungChucNang->addWidget(widgetThongKe); // index 1: thống kê
 
     boCucPhanThan->addWidget(bangDieuHuong);
-    boCucPhanThan->addWidget(bangDieuKhien, 1);
+    boCucPhanThan->addWidget(vungChucNang, 1);
 
     boCucChinh->addWidget(thanhCongCu);
     boCucChinh->addLayout(boCucPhanThan);
@@ -134,8 +142,32 @@ void CuaSoChinh::ketNoiTinHieu() {
 void CuaSoChinh::xuLyChucNang(const QString& bieuTuong, const QString& tenChucNang) {
     Q_UNUSED(bieuTuong);
 
-    // Xác định hành động dựa trên tên chức năng
+    // ── Các chức năng Thống kê / Báo cáo ────────────────────────
+    if (tenChucNang == "Tổng quan thống kê") {
+        vungChucNang->setCurrentWidget(widgetThongKe);
+        widgetThongKe->chuyenTabTongQuan();
+        return;
+    }
+    if (tenChucNang == "Sách đang được mượn") {
+        vungChucNang->setCurrentWidget(widgetThongKe);
+        widgetThongKe->chuyenTabDangMuon();
+        return;
+    }
+    if (tenChucNang == "Sách quá hạn") {
+        vungChucNang->setCurrentWidget(widgetThongKe);
+        widgetThongKe->chuyenTabQuaHan();
+        return;
+    }
+    if (tenChucNang == "Xuất báo cáo") {
+        vungChucNang->setCurrentWidget(widgetThongKe);
+        widgetThongKe->chuyenTabXuatBaoCao();
+        return;
+    }
+
+    // ── Chức năng Admin ──────────────────────────────────────────
     if (tenChucNang == "Thêm tài khoản") {
+        // Quay về dashboard trước
+        vungChucNang->setCurrentWidget(bangDieuKhien);
         // Chỉ admin mới được phép
         if (nguoiDungHienTai->getRole() != "admin") {
             QMessageBox::warning(this, "Lỗi", "Bạn không có quyền thực hiện chức năng này.");
@@ -143,9 +175,11 @@ void CuaSoChinh::xuLyChucNang(const QString& bieuTuong, const QString& tenChucNa
         }
         AddUserDialog dialog(quanLyThuVien, this);
         dialog.exec();
+        return;
     }
-    else {
-        // Các chức năng khác tạm thời thông báo
-        QMessageBox::information(this, "Chức năng", "Bạn đã chọn: " + tenChucNang + "\nChức năng đang phát triển.");
-    }
+
+    // ── Các chức năng khác (chưa triển khai) ────────────────────
+    // Quay về dashboard khi chọn chức năng chưa có
+    vungChucNang->setCurrentWidget(bangDieuKhien);
+    QMessageBox::information(this, "Chức năng", "Bạn đã chọn: " + tenChucNang + "\nChức năng đang phát triển.");
 }

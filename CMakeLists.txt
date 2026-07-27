@@ -42,6 +42,7 @@ set(CORE_SOURCES
     scr/ui/TheChucNang.cpp
     scr/ui/AddUserDialog.cpp
     scr/ui/MuonTraSachWidget.cpp
+    scr/ui/ThongKeBaoCaoWidget.cpp
 )
 
 set(CORE_HEADERS
@@ -69,6 +70,7 @@ set(CORE_HEADERS
     include/ui/TheChucNang.h
     include/ui/AddUserDialog.h
     scr/ui/MuonTraSachWidget.h 
+    include/ui/ThongKeBaoCaoWidget.h
 )
 
 set(EXTRA_FILES

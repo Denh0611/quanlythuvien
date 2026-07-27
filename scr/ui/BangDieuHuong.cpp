@@ -53,8 +53,8 @@ void BangDieuHuong::khoiTaoGiaoDien() {
         {"📤", "📥"});
 
     themNhomChucNang("Thống kê và báo cáo", "📊",
-        {"Xuất báo cáo"},
-        {"📈"});
+        {"Tổng quan thống kê", "Sách đang được mượn", "Sách quá hạn", "Xuất báo cáo"},
+        {"📋", "📖", "⚠️", "📤"});
 
     // Nếu là admin, thêm nhóm Quản lý hệ thống
     if (isAdmin) {

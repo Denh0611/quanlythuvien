@@ -2,9 +2,11 @@
 #define CUASOCHINHH
 
 #include <QMainWindow>
+#include <QStackedWidget>
 #include "ui/BangDieuHuong.h"
 #include "ui/BangDieuKhien.h"
 #include "ui/ThanhTimKiem.h"
+#include "ui/ThongKeBaoCaoWidget.h"
 #include "models/user.h"
 #include "library/LibraryManager.h"
 
@@ -34,6 +36,10 @@ private:
     BangDieuHuong* bangDieuHuong;
     BangDieuKhien* bangDieuKhien;
     ThanhTimKiem* thanhTimKiem;
+
+    // Vùng nội dung chức năng (stacked)
+    QStackedWidget* vungChucNang;
+    ThongKeBaoCaoWidget* widgetThongKe;
 };
 
 #endif
