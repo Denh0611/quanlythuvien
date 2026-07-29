@@ -1,0 +1,23 @@
+[
+    {
+        "email": "a@example.com",
+        "history": [],
+        "id": "BR-001",
+        "name": "Nguyen Van A",
+        "phone": "0123456789"
+    },
+    {
+        "email": "b@example.com",
+        "history": [],
+        "id": "BR-002",
+        "name": "Tran Thi B",
+        "phone": "0987654321"
+    },
+    {
+        "email": "c@example.com",
+        "history": [],
+        "id": "BR-003",
+        "name": "Le Van C",
+        "phone": "0369852147"
+    }
+]
