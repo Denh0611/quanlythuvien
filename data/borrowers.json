@@ -1,0 +1,63 @@
+[
+    {
+        "address": "dsàdsfds",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-002",
+                "borrowDate": [
+                    1,
+                    8,
+                    2026
+                ],
+                "dueDate": [
+                    15,
+                    8,
+                    2026
+                ],
+                "fine": 0.0,
+                "returnDate": "1/8/2026"
+            }
+        ],
+        "name": "sdfasà",
+        "phone": "sdfadsf"
+    },
+    {
+        "address": "165/75A1",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-006",
+                "borrowDate": [
+                    2,
+                    7,
+                    2026
+                ],
+                "dueDate": [
+                    17,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "3/8/2026"
+            },
+            {
+                "bookId": "BK-001",
+                "borrowDate": [
+                    1,
+                    7,
+                    2026
+                ],
+                "dueDate": [
+                    17,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "3/8/2026"
+            }
+        ],
+        "name": "Danh",
+        "phone": "0939241625"
+    }
+]
