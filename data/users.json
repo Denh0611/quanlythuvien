@@ -1,0 +1,17 @@
+[
+    {
+        "password": "123456",
+        "role": "admin",
+        "username": "admin"
+    },
+    {
+        "password": "123456",
+        "role": "librarian",
+        "username": "librarian"
+    },
+    {
+        "password": "danh123bao",
+        "role": "admin",
+        "username": "danh"
+    }
+]
