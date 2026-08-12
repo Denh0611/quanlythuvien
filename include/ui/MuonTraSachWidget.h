@@ -42,6 +42,7 @@ private:
 
     void xuatPhieuTraPDF(const QString& name, const QString& phone,
                          const QString& address, const QString& bookId,
+                         const QString& bookName,
                          const QString& borrowDate, const QString& dueDate,
                          const QString& returnDate, int soNgayTre, double tienPhat);
 
