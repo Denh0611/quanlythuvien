@@ -522,10 +522,10 @@ void MuonTraSachWidget::xuatPhieuMuonPDF(const QString& name, const QString& pho
     for (const auto& item : listSach) {
         tableSachRows += QString(
             "<tr>"
-            "  <td style='border:1px solid #888;padding:6px;text-align:center;'>%1</td>"
-            "  <td style='border:1px solid #888;padding:6px;'>%2</td>"
-            "  <td style='border:1px solid #888;padding:6px;'>%3</td>"
-            "  <td style='border:1px solid #888;padding:6px;text-align:right;'>100,000 VND</td>"
+            "  <td style='border-bottom:1px solid #E2E8F0;padding:8px;text-align:center;'>%1</td>"
+            "  <td style='border-bottom:1px solid #E2E8F0;padding:8px;font-weight:bold;color:#1E3A8A;'>%2</td>"
+            "  <td style='border-bottom:1px solid #E2E8F0;padding:8px;color:#0F172A;'>%3</td>"
+            "  <td style='border-bottom:1px solid #E2E8F0;padding:8px;text-align:right;font-weight:bold;color:#15803D;'>100,000 VND</td>"
             "</tr>"
         ).arg(stt++).arg(item.first).arg(item.second);
     }
@@ -535,67 +535,89 @@ void MuonTraSachWidget::xuatPhieuMuonPDF(const QString& name, const QString& pho
         printer.setOutputFormat(QPrinter::PdfFormat);
         printer.setOutputFileName(fileName);
         printer.setPageSize(QPageSize(QPageSize::A4));
-        printer.setPageMargins(QMarginsF(20, 20, 20, 20), QPageLayout::Millimeter);
+        printer.setPageMargins(QMarginsF(15, 15, 15, 15), QPageLayout::Millimeter);
 
         QTextDocument doc;
         doc.setPageSize(printer.pageRect(QPrinter::Point).size());
         doc.setHtml(QString(
-            "<html><body style='font-family:\"Times New Roman\",Times,serif;font-size:13px;color:#111;margin:0;padding:0;'>"
-            "<div style='border:2px solid #111;padding:24px 30px;'>"
-            "<div style='border:1px solid #333;padding:20px 24px;'>"
-            
+            "<html><body style='font-family:Arial,sans-serif;font-size:13px;color:#1E293B;margin:0;padding:0;'>"
+            "<div style='border:2px solid #1E3A8A;padding:20px;border-radius:8px;'>"
+            "<div style='border:1px solid #CBD5E1;padding:20px;border-radius:6px;background-color:#FFFFFF;'>"
+
             // Header
-            "<div style='text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;'>"
-            "  <div style='font-size:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;'>THƯ VIỆN</div>"
-            "  <div style='font-size:22px;font-weight:bold;text-transform:uppercase;margin:8px 0 6px;letter-spacing:2px;'>PHIẾU MƯỢN SÁCH</div>"
-            "  <table style='width:100%;font-size:12.5px;font-style:italic;color:#333;margin-top:6px;'>"
-            "    <tr><td style='text-align:left;'>Số phiếu: <b>%6</b></td>"
-            "        <td style='text-align:right;'>Ngày lập: <b>%7</b></td></tr>"
-            "  </table>"
-            "</div>"
-            
-            // Part I
-            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
-            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>I. THÔNG TIN ĐỘC GIẢ</div>"
-            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
-            "  <tr><td style='width:35%;padding:6px 0;'>Họ và tên:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%1</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Số điện thoại:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%2</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Địa chỉ:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%3</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Ngày mượn:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%4</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Hạn trả (Tối đa 30 ngày):</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%5</td></tr>"
+            "<table style='width:100%;margin-bottom:18px;border-bottom:2px solid #1E3A8A;padding-bottom:10px;'>"
+            "  <tr>"
+            "    <td style='vertical-align:top;'>"
+            "      <div style='font-size:14px;font-weight:bold;color:#1E3A8A;text-transform:uppercase;'>TRUNG TÂM THƯ VIỆN QUỐC GIA</div>"
+            "      <div style='font-size:11px;color:#64748B;'>Hệ Thống Quản Lý Thư Viện Tự Động</div>"
+            "    </td>"
+            "    <td style='text-align:right;vertical-align:top;font-size:12px;color:#475569;'>"
+            "      <div>Số phiếu: <b style='color:#1E3A8A;'>%6</b></div>"
+            "      <div>Ngày lập: <b>%7</b></div>"
+            "    </td>"
+            "  </tr>"
             "</table>"
 
-            // Part II
-            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
-            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>II. DANH SÁCH SÁCH MƯỢN & ĐẶT CỌC</div>"
-            "<table style='width:100%;border-collapse:collapse;margin-bottom:15px;font-size:12.5px;'>"
+            // Title
+            "<div style='text-align:center;margin-bottom:20px;'>"
+            "  <div style='font-size:20px;font-weight:bold;color:#1E3A8A;text-transform:uppercase;letter-spacing:1px;'>PHIẾU MƯỢN SÁCH & ĐẶT CỌC</div>"
+            "</div>"
+
+            // Section 1
+            "<div style='font-size:12px;font-weight:bold;color:#1E3A8A;text-transform:uppercase;border-bottom:1px solid #93C5FD;padding-bottom:4px;margin-bottom:10px;'>I. THÔNG TIN ĐỘC GIẢ</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;'>"
+            "  <tr><td style='width:22%;padding:5px 0;color:#475569;'>Họ và tên:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%1</td>"
+            "      <td style='width:22%;padding:5px 0 5px 16px;color:#475569;'>Số điện thoại:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%2</td></tr>"
+            "  <tr><td style='padding:5px 0;color:#475569;'>Địa chỉ:</td>"
+            "      <td colspan='3' style='color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%3</td></tr>"
+            "  <tr><td style='padding:5px 0;color:#475569;'>Ngày mượn:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%4</td>"
+            "      <td style='padding:5px 0 5px 16px;color:#475569;'>Hạn trả (Max 30 ngày):</td>"
+            "      <td style='font-weight:bold;color:#B91C1C;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%5</td></tr>"
+            "</table>"
+
+            // Section 2
+            "<div style='font-size:12px;font-weight:bold;color:#1E3A8A;text-transform:uppercase;border-bottom:1px solid #93C5FD;padding-bottom:4px;margin-bottom:10px;'>II. DANH SÁCH SÁCH MƯỢN & PHÍ ĐẶT CỌC</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12.5px;'>"
             "  <thead>"
-            "    <tr style='background-color:#f0f0f0;'>"
-            "      <th style='border:1px solid #888;padding:6px;width:10%%;'>STT</th>"
-            "      <th style='border:1px solid #888;padding:6px;width:25%%;'>Mã Sách</th>"
-            "      <th style='border:1px solid #888;padding:6px;'>Tên Sách</th>"
-            "      <th style='border:1px solid #888;padding:6px;width:25%%;'>Phí Đặt Cọc</th>"
+            "    <tr style='background-color:#1E3A8A;color:#FFFFFF;'>"
+            "      <th style='padding:8px;width:10%%;text-align:center;'>STT</th>"
+            "      <th style='padding:8px;width:25%%;text-align:left;'>Mã Sách</th>"
+            "      <th style='padding:8px;text-align:left;'>Tên Sách</th>"
+            "      <th style='padding:8px;width:25%%;text-align:right;'>Phí Đặt Cọc</th>"
             "    </tr>"
             "  </thead>"
-            "  <tbody>"
-            "    %8"
-            "  </tbody>"
+            "  <tbody>%8</tbody>"
             "</table>"
-            "<div style='text-align:right;font-size:13px;font-weight:bold;margin-bottom:20px;'>"
-            "  Tổng tiền đặt cọc: %9 VND"
+            "<div style='text-align:right;font-size:14px;font-weight:bold;color:#1E3A8A;margin-bottom:16px;padding:8px 12px;background-color:#EFF6FF;border-radius:6px;'>"
+            "  TỔNG PHÍ ĐẶT CỌC TẠM THU: <span style='color:#B91C1C;'>%9 VND</span>"
             "</div>"
 
             // Note Box
-            "<div style='border:1px solid #555;background-color:#fafafa;padding:12px 16px;margin-top:10px;"
-            "font-size:12.5px;font-style:italic;color:#222;'>"
-            "  <b>Cam kết:</b> Độc giả cam kết giữ gìn sách cẩn thận, không làm hư hỏng và trả sách đúng hạn (tối đa 30 ngày)."
-            "  Phí phạt trễ hạn: <b>30,000 VND / ngày</b>."
+            "<div style='border:1px solid #FCA5A5;background-color:#FEF2F2;border-radius:6px;padding:10px 14px;margin-bottom:20px;font-size:12px;color:#991B1B;'>"
+            "  <b>📌 ĐIỀU KHOẢN & CAM KẾT:</b><br/>"
+            "  1. Độc giả cam kết giữ gìn sách nguyên vẹn, không gạch xóa hay làm hư hỏng.<br/>"
+            "  2. Hạn trả tối đa là <b>30 ngày</b> kể từ ngày mượn.<br/>"
+            "  3. Mức phí phạt trả trễ hạn: <b>30,000 VND / ngày / cuốn</b> (sẽ khấu trừ khi thanh lý phiếu trả)."
             "</div>"
+
+            // Signatures
+            "<table style='width:100%;font-size:13px;margin-top:24px;'>"
+            "  <tr>"
+            "    <td style='width:50%;text-align:center;vertical-align:top;'>"
+            "      <b>ĐỘC GIẢ MƯỢN SÁCH</b><br/>"
+            "      <i style='font-size:11px;color:#64748B;'>(Ký và ghi rõ họ tên)</i><br/><br/><br/><br/>"
+            "      <b>%1</b>"
+            "    </td>"
+            "    <td style='width:50%;text-align:center;vertical-align:top;'>"
+            "      <b>THỦ THƯ LẬP PHIẾU</b><br/>"
+            "      <i style='font-size:11px;color:#64748B;'>(Ký và ghi rõ họ tên)</i><br/><br/><br/><br/>"
+            "      <b>Quản Trị Viên</b>"
+            "    </td>"
+            "  </tr>"
+            "</table>"
 
             "</div></div></body></html>"
         ).arg(name, phone, address, borrowDate, dueDate, soPhieu, ngayLap, tableSachRows, QString::number(tongDatCoc, 'f', 0)));
@@ -623,19 +645,28 @@ void MuonTraSachWidget::xuatPhieuTraPDF(const QString& name, const QString& phon
     QString soPhieu = QString("PT-%1-%2").arg(bookId).arg(QDate::currentDate().toString("yyyyMMdd"));
     QString ngayLap = QDate::currentDate().toString("dd/MM/yyyy");
 
+    double tienCocOriginal = 100000.0;
+    double tienHoanTra = tienCocOriginal - tienPhat;
+
     QString rowPhat;
     if (tienPhat > 0) {
         rowPhat = QString(
-            "<tr><td style='width:35%;padding:6px 0;'>Số ngày trễ hạn:</td>"
-            "    <td style='border-bottom:1px dotted #888;padding:6px 8px;font-weight:bold;'>%1 ngày</td></tr>"
-            "<tr><td style='padding:6px 0;'>Mức phạt:</td>"
-            "    <td style='border-bottom:1px dotted #888;padding:6px 8px;'>30,000 VND / ngày</td></tr>"
-            "<tr><td style='padding:6px 0;font-weight:bold;'>Tổng tiền phạt:</td>"
-            "    <td style='border-bottom:1px solid #111;padding:6px 8px;font-weight:bold;font-size:14px;'>%2 VND</td></tr>"
-        ).arg(soNgayTre).arg(QString::number((long long)tienPhat));
+            "<tr><td style='padding:6px 0;color:#475569;'>Tiền đặt cọc ban đầu (1 cuốn):</td>"
+            "    <td style='text-align:right;font-weight:bold;color:#15803D;'>+ 100,000 VND</td></tr>"
+            "<tr><td style='padding:6px 0;color:#475569;'>Trễ hạn %1 ngày (30,000 VND / ngày):</td>"
+            "    <td style='text-align:right;font-weight:bold;color:#B91C1C;'>- %2 VND</td></tr>"
+            "<tr><td style='padding:10px 0;font-weight:bold;font-size:14px;color:#0D9488;'>SỐ TIỀN THỰC TẾ HOÀN LẠI ĐỘC GIẢ:</td>"
+            "    <td style='text-align:right;font-weight:bold;font-size:15px;color:#0D9488;border-top:2px solid #0D9488;'>%3 VND</td></tr>"
+        ).arg(soNgayTre).arg(QString::number((long long)tienPhat)).arg(QString::number((long long)tienHoanTra));
     } else {
-        rowPhat = "<tr><td style='width:35%;padding:6px 0;'>Tiền phạt:</td>"
-                  "    <td style='border-bottom:1px dotted #888;padding:6px 8px;font-style:italic;'>Không có (Trả đúng / trước hạn)</td></tr>";
+        rowPhat = QString(
+            "<tr><td style='padding:6px 0;color:#475569;'>Tiền đặt cọc ban đầu (1 cuốn):</td>"
+            "    <td style='text-align:right;font-weight:bold;color:#15803D;'>+ 100,000 VND</td></tr>"
+            "<tr><td style='padding:6px 0;color:#475569;'>Phí phạt quá hạn:</td>"
+            "    <td style='text-align:right;font-style:italic;color:#16A34A;'>0 VND (Trả đúng / trước hạn)</td></tr>"
+            "<tr><td style='padding:10px 0;font-weight:bold;font-size:14px;color:#0D9488;'>SỐ TIỀN THỰC TẾ HOÀN LẠI ĐỘC GIẢ:</td>"
+            "    <td style='text-align:right;font-weight:bold;font-size:15px;color:#0D9488;border-top:2px solid #0D9488;'>+ 100,000 VND</td></tr>"
+        );
     }
 
     try {
@@ -643,65 +674,79 @@ void MuonTraSachWidget::xuatPhieuTraPDF(const QString& name, const QString& phon
         printer.setOutputFormat(QPrinter::PdfFormat);
         printer.setOutputFileName(fileName);
         printer.setPageSize(QPageSize(QPageSize::A4));
-        printer.setPageMargins(QMarginsF(20, 20, 20, 20), QPageLayout::Millimeter);
+        printer.setPageMargins(QMarginsF(15, 15, 15, 15), QPageLayout::Millimeter);
 
         QTextDocument doc;
         doc.setPageSize(printer.pageRect(QPrinter::Point).size());
         doc.setHtml(QString(
-            "<html><body style='font-family:\"Times New Roman\",Times,serif;font-size:13px;color:#111;margin:0;padding:0;'>"
-            "<div style='border:2px solid #111;padding:24px 30px;'>"
-            "<div style='border:1px solid #333;padding:20px 24px;'>"
+            "<html><body style='font-family:Arial,sans-serif;font-size:13px;color:#1E293B;margin:0;padding:0;'>"
+            "<div style='border:2px solid #0D9488;padding:20px;border-radius:8px;'>"
+            "<div style='border:1px solid #CBD5E1;padding:20px;border-radius:6px;background-color:#FFFFFF;'>"
 
             // Header
-            "<div style='text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;'>"
-            "  <div style='font-size:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;'>THƯ VIỆN</div>"
-            "  <div style='font-size:22px;font-weight:bold;text-transform:uppercase;margin:8px 0 6px;letter-spacing:2px;'>PHIẾU XÁC NHẬN TRẢ SÁCH</div>"
-            "  <table style='width:100%;font-size:12.5px;font-style:italic;color:#333;margin-top:6px;'>"
-            "    <tr><td style='text-align:left;'>Số phiếu: <b>%9</b></td>"
-            "        <td style='text-align:right;'>Ngày lập: <b>%10</b></td></tr>"
-            "  </table>"
-            "</div>"
-
-            // Part I
-            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
-            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>I. THÔNG TIN ĐỘC GIẢ</div>"
-            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
-            "  <tr><td style='width:35%;padding:6px 0;'>Họ và tên:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%1</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Số điện thoại:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%2</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Địa chỉ:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%3</td></tr>"
+            "<table style='width:100%;margin-bottom:18px;border-bottom:2px solid #0D9488;padding-bottom:10px;'>"
+            "  <tr>"
+            "    <td style='vertical-align:top;'>"
+            "      <div style='font-size:14px;font-weight:bold;color:#0D9488;text-transform:uppercase;'>TRUNG TÂM THƯ VIỆN QUỐC GIA</div>"
+            "      <div style='font-size:11px;color:#64748B;'>Hệ Thống Quản Lý Thư Viện Tự Động</div>"
+            "    </td>"
+            "    <td style='text-align:right;vertical-align:top;font-size:12px;color:#475569;'>"
+            "      <div>Số phiếu: <b style='color:#0D9488;'>%9</b></div>"
+            "      <div>Ngày lập: <b>%10</b></div>"
+            "    </td>"
+            "  </tr>"
             "</table>"
 
-            // Part II
-            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
-            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>II. THÔNG TIN SÁCH TRẢ</div>"
-            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
-            "  <tr><td style='width:35%;padding:6px 0;'>Mã sách:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%4</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Tên sách:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%5</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Số lượng:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>1 cuốn</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Ngày mượn:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%6</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Hạn trả:</td>"
-            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%7</td></tr>"
-            "  <tr><td style='padding:6px 0;'>Ngày thực trả:</td>"
-            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%8</td></tr>"
+            // Title
+            "<div style='text-align:center;margin-bottom:20px;'>"
+            "  <div style='font-size:20px;font-weight:bold;color:#0D9488;text-transform:uppercase;letter-spacing:1px;'>PHIẾU XÁC NHẬN TRẢ SÁCH & HOÀN CỌC</div>"
+            "</div>"
+
+            // Section 1
+            "<div style='font-size:12px;font-weight:bold;color:#0D9488;text-transform:uppercase;border-bottom:1px solid #99F6E4;padding-bottom:4px;margin-bottom:10px;'>I. THÔNG TIN ĐỘC GIẢ TRẢ SÁCH</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;'>"
+            "  <tr><td style='width:22%;padding:5px 0;color:#475569;'>Họ và tên:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%1</td>"
+            "      <td style='width:22%;padding:5px 0 5px 16px;color:#475569;'>Số điện thoại:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%2</td></tr>"
+            "  <tr><td style='padding:5px 0;color:#475569;'>Địa chỉ:</td>"
+            "      <td colspan='3' style='color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%3</td></tr>"
             "</table>"
 
-            // Part III
-            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
-            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>III. TÌNH TRẠNG TRẢ SÁCH</div>"
-            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>%11</table>"
+            // Section 2
+            "<div style='font-size:12px;font-weight:bold;color:#0D9488;text-transform:uppercase;border-bottom:1px solid #99F6E4;padding-bottom:4px;margin-bottom:10px;'>II. CHI TIẾT SÁCH TRẢ</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;'>"
+            "  <tr><td style='width:22%;padding:5px 0;color:#475569;'>Mã sách:</td>"
+            "      <td style='font-weight:bold;color:#0D9488;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%4</td>"
+            "      <td style='width:22%;padding:5px 0 5px 16px;color:#475569;'>Tên sách:</td>"
+            "      <td style='font-weight:bold;color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%5</td></tr>"
+            "  <tr><td style='padding:5px 0;color:#475569;'>Ngày mượn:</td>"
+            "      <td style='color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%6</td>"
+            "      <td style='padding:5px 0 5px 16px;color:#475569;'>Hạn trả:</td>"
+            "      <td style='color:#0F172A;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%7</td></tr>"
+            "  <tr><td style='padding:5px 0;color:#475569;'>Ngày thực trả:</td>"
+            "      <td colspan='3' style='font-weight:bold;color:#0D9488;padding:5px 8px;border-bottom:1px dashed #CBD5E1;'>%8</td></tr>"
+            "</table>"
 
-            // Khung xác nhận
-            "<div style='border:1px solid #555;background-color:#fafafa;padding:10px 16px;margin-top:10px;"
-            "text-align:center;font-size:13px;font-weight:bold;letter-spacing:1px;'>"
-            "  Đã nhận lại sách &mdash; Xác nhận hoàn tất"
-            "</div>"
+            // Section 3
+            "<div style='font-size:12px;font-weight:bold;color:#0D9488;text-transform:uppercase;border-bottom:1px solid #99F6E4;padding-bottom:4px;margin-bottom:10px;'>III. TÍNH TOÁN HOÀN TIỀN CỌC & PHẠT TRỄ HẠN</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;'>%11</table>"
+
+            // Signatures
+            "<table style='width:100%;font-size:13px;margin-top:24px;'>"
+            "  <tr>"
+            "    <td style='width:50%;text-align:center;vertical-align:top;'>"
+            "      <b>ĐỘC GIẢ NHẬN TIỀN CỌC</b><br/>"
+            "      <i style='font-size:11px;color:#64748B;'>(Ký và ghi rõ họ tên)</i><br/><br/><br/><br/>"
+            "      <b>%1</b>"
+            "    </td>"
+            "    <td style='width:50%;text-align:center;vertical-align:top;'>"
+            "      <b>THỦ THƯ XÁC NHẬN TRẢ</b><br/>"
+            "      <i style='font-size:11px;color:#64748B;'>(Ký và ghi rõ họ tên)</i><br/><br/><br/><br/>"
+            "      <b>Quản Trị Viên</b>"
+            "    </td>"
+            "  </tr>"
+            "</table>"
 
             "</div></div></body></html>"
         ).arg(name, phone, address, bookId, bookName, borrowDate, dueDate, returnDate, soPhieu, ngayLap, rowPhat));
