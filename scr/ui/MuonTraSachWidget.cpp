@@ -1,82 +1,55 @@
 #include "ui/MuonTraSachWidget.h"
 #include "storage/DataManager.h"
-#include "utils/Date.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QMessageBox>
+#include <QFileDialog>
 #include <QPrinter>
 #include <QTextDocument>
-#include <QFileDialog>
-#include <QScrollBar>
-#include <exception>
-
-using namespace std;
-
-QString MuonTraSachWidget::styleNut(const QString& mauChinh) {
-    return QString(
-        "QPushButton {"
-        "  background: %1; color: white; border: none; border-radius: 8px;"
-        "  padding: 10px 24px; font-size: 13px; font-weight: bold;"
-        "}"
-        "QPushButton:hover { opacity: 0.9; }"
-        "QPushButton:pressed { padding: 11px 23px 9px 25px; }"
-    ).arg(mauChinh);
-}
-
-QString MuonTraSachWidget::styleONhap() {
-    return "QLineEdit {"
-           "  border: 1.5px solid #e0e0e0; border-radius: 6px;"
-           "  padding: 8px 12px; font-size: 13px; background: #fafafa;"
-           "  color: #263238;"
-           "}"
-           "QLineEdit:focus { border: 1.5px solid #42a5f5; background: white; color: #263238; }"
-           "QLineEdit:read-only { color: #455a64; }"
-           "QLineEdit::selection { background: #42a5f5; color: white; }";
-}
-
-QString MuonTraSachWidget::styleDateEdit() {
-    return "QDateEdit {"
-           "  border: 1.5px solid #e0e0e0; border-radius: 6px;"
-           "  padding: 7px 10px; font-size: 13px; background: #fafafa;"
-           "  color: #263238;"
-           "}"
-           "QDateEdit:focus { border: 1.5px solid #42a5f5; background: white; color: #263238; }";
-}
-
-QString MuonTraSachWidget::styleTable() {
-    return "QTableWidget {"
-           "  border: 1px solid #e8eaf6; border-radius: 8px; background: white;"
-           "  color: #2c3e50;"
-           "  gridline-color: #f3f4f6; font-size: 13px;"
-           "  alternate-background-color: #f8f9fc;"
-           "}"
-           "QTableWidget::item { color: #2c3e50; }"
-           "QTableWidget::item:selected { background: #1565c0; color: white; }"
-           "QHeaderView::section {"
-           "  background: #1565c0; color: white; padding: 10px 8px; font-weight: bold; border: none;"
-           "}";
-}
-
-QString MuonTraSachWidget::styleScroll() {
-    return "QScrollArea { background: transparent; border: none; }";
-}
+#include <QDate>
 
 MuonTraSachWidget::MuonTraSachWidget(LibraryManager& manager, QWidget* cha)
     : QWidget(cha), quanLy(manager) {
     thietLapGiaoDien();
     lamMoiBangSachMuon();
-
-    quanLy.attach(this);
 }
 
 MuonTraSachWidget::~MuonTraSachWidget() {
-
-    quanLy.detach(this);
 }
 
 void MuonTraSachWidget::update() {
-    lamMoiBangSachMuon(oTimSachMuon ? oTimSachMuon->text() : QString());
+    lamMoiBangSachMuon(oTimSachMuon ? oTimSachMuon->text() : "");
+}
+
+QString MuonTraSachWidget::styleNut(const QString& mauChinh) {
+    return QString(
+        "QPushButton { background-color: %1; color: white; border: none; border-radius: 8px; "
+        "padding: 10px 18px; font-weight: bold; font-size: 13px; }"
+        "QPushButton:hover { opacity: 0.9; }"
+        "QPushButton:pressed { opacity: 0.8; }"
+    ).arg(mauChinh);
+}
+
+QString MuonTraSachWidget::styleONhap() {
+    return "QLineEdit { border: 1.5px solid #cfd8dc; border-radius: 6px; padding: 8px 12px; "
+           "font-size: 13px; background: white; }"
+           "QLineEdit:focus { border-color: #1565c0; }";
+}
+
+QString MuonTraSachWidget::styleDateEdit() {
+    return "QDateEdit { border: 1.5px solid #cfd8dc; border-radius: 6px; padding: 6px 10px; "
+           "font-size: 13px; background: white; }"
+           "QDateEdit:focus { border-color: #1565c0; }";
+}
+
+QString MuonTraSachWidget::styleTable() {
+    return "QTableWidget { border: 1px solid #e0e0e0; border-radius: 8px; gridline-color: #f0f0f0; background: white; }"
+           "QHeaderView::section { background: #f5f5f5; padding: 8px; font-weight: bold; border: none; color: #37474f; }";
+}
+
+QString MuonTraSachWidget::styleScroll() {
+    return "QScrollArea { border: none; background: transparent; }";
 }
 
 void MuonTraSachWidget::thietLapGiaoDien() {
@@ -310,6 +283,16 @@ QWidget* MuonTraSachWidget::taoTabTra() {
         QString hanTra = itHanTra->text();
         QString ngayThucTra = QDate::currentDate().toString("yyyy-MM-dd");
 
+        // Tìm tên sách từ quanLy
+        QString tenSach = "Sách thư viện";
+        auto allBooks = quanLy.getBooks();
+        for (const auto& bk : allBooks) {
+            if (bk.getId() == maSach.toStdString()) {
+                tenSach = QString::fromStdString(bk.getTitle());
+                break;
+            }
+        }
+
         QString tenD = txtHoTenTra->text().trimmed();
         QString sdt = txtSdtTra->text().trimmed();
         QString dc = txtDiaChiTra->text().trimmed();
@@ -329,7 +312,7 @@ QWidget* MuonTraSachWidget::taoTabTra() {
         int soNgayTre = ngayHanTraQ.daysTo(ngayThucTraQ);
         if (soNgayTre < 0) soNgayTre = 0;
 
-        xuatPhieuTraPDF(tenD, sdt, dc, maSach, ngayMuon, hanTra, ngayThucTra, soNgayTre, tienPhat);
+        xuatPhieuTraPDF(tenD, sdt, dc, maSach, tenSach, ngayMuon, hanTra, ngayThucTra, soNgayTre, tienPhat);
 
         QString thongBaoThanhCong = "Đã xác nhận trả sách và tự động xóa dữ liệu mượn!";
         if (tienPhat > 0) {
@@ -410,72 +393,181 @@ void MuonTraSachWidget::xuatPhieuMuonPDF(const QString& name, const QString& pho
     if (fileName.isEmpty()) return;
     if (!fileName.endsWith(".pdf", Qt::CaseInsensitive)) fileName += ".pdf";
 
+    QString soPhieu = QString("PM-%1-%2").arg(bookId).arg(QDate::currentDate().toString("yyyyMMdd"));
+    QString ngayLap = QDate::currentDate().toString("dd/MM/yyyy");
+
     try {
         QPrinter printer(QPrinter::HighResolution);
         printer.setOutputFormat(QPrinter::PdfFormat);
         printer.setOutputFileName(fileName);
+        printer.setPageSize(QPageSize(QPageSize::A4));
+        printer.setPageMargins(QMarginsF(20, 20, 20, 20), QPageLayout::Millimeter);
 
         QTextDocument doc;
+        doc.setPageSize(printer.pageRect(QPrinter::Point).size());
         doc.setHtml(QString(
-            "<div style='font-family: Arial; padding: 20px; border: 2px solid #1565c0;'>"
-            "<h2 style='text-align: center; color: #1565c0;'>PHIẾU MƯỢN SÁCH</h2><hr>"
-            "<p><b>Độc giả:</b> %1</p><p><b>SĐT:</b> %2</p><p><b>Địa chỉ:</b> %3</p><hr>"
-            "<p><b>Mã Sách:</b> %4</p><p><b>Tên Sách:</b> %5</p>"
-            "<p><b>Ngày Mượn:</b> %6</p><p><b>Hạn Trả:</b> %7</p>"
+            "<html><body style='font-family:\"Times New Roman\",Times,serif;font-size:13px;color:#111;margin:0;padding:0;'>"
+            "<div style='border:2px solid #111;padding:24px 30px;'>"
+            "<div style='border:1px solid #333;padding:20px 24px;'>"
+            
+            // Header
+            "<div style='text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;'>"
+            "  <div style='font-size:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;'>THƯ VIỆN</div>"
+            "  <div style='font-size:22px;font-weight:bold;text-transform:uppercase;margin:8px 0 6px;letter-spacing:2px;'>PHIẾU MƯỢN SÁCH</div>"
+            "  <table style='width:100%;font-size:12.5px;font-style:italic;color:#333;margin-top:6px;'>"
+            "    <tr><td style='text-align:left;'>Số phiếu: <b>%8</b></td>"
+            "        <td style='text-align:right;'>Ngày lập: <b>%9</b></td></tr>"
+            "  </table>"
             "</div>"
-        ).arg(name, phone, address, bookId, bookName, borrowDate, dueDate));
+            
+            // Part I
+            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
+            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>I. THÔNG TIN ĐỘC GIẢ</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
+            "  <tr><td style='width:35%;padding:6px 0;'>Họ và tên:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%1</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Số điện thoại:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%2</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Địa chỉ:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%3</td></tr>"
+            "</table>"
+
+            // Part II
+            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
+            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>II. THÔNG TIN SÁCH MƯỢN</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
+            "  <tr><td style='width:35%;padding:6px 0;'>Mã sách:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%4</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Tên sách:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%5</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Số lượng:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>1 cuốn</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Ngày mượn:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%6</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Hạn trả:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%7</td></tr>"
+            "</table>"
+
+            // Note Box
+            "<div style='border:1px solid #555;background-color:#fafafa;padding:12px 16px;margin-top:10px;"
+            "font-size:12.5px;font-style:italic;color:#222;'>"
+            "  <b>Cam kết:</b> Độc giả cam kết giữ gìn sách cẩn thận, không làm hư hỏng và trả sách đúng hạn."
+            "  Phí phạt trễ hạn: <b>30,000 VND / ngày</b>."
+            "</div>"
+
+            "</div></div></body></html>"
+        ).arg(name, phone, address, bookId, bookName, borrowDate, dueDate, soPhieu, ngayLap));
+
         doc.print(&printer);
     } catch (const std::exception& ex) {
-        QMessageBox::critical(this, "Lỗi xuất PDF",
-            QString("Không thể tạo file PDF:\n%1").arg(ex.what()));
+        QMessageBox::critical(this, "Lỗi xuất PDF", QString("Không thể tạo file PDF:\n%1").arg(ex.what()));
     } catch (...) {
-        QMessageBox::critical(this, "Lỗi xuất PDF",
-            "Không thể tạo file PDF do lỗi không xác định. Vui lòng kiểm tra đường dẫn lưu file.");
+        QMessageBox::critical(this, "Lỗi xuất PDF", "Không thể tạo file PDF.");
     }
 }
 
 void MuonTraSachWidget::xuatPhieuTraPDF(const QString& name, const QString& phone,
                                        const QString& address, const QString& bookId,
+                                       const QString& bookName,
                                        const QString& borrowDate, const QString& dueDate,
                                        const QString& returnDate, int soNgayTre, double tienPhat) {
 
     QString fileName = QFileDialog::getSaveFileName(
-        this, "Lưu Hóa Đơn Trả PDF", "PhieuTra_" + bookId + ".pdf",
+        this, "Lưu Phiếu Trả PDF", "PhieuTra_" + bookId + ".pdf",
         "PDF Files (*.pdf)", nullptr, QFileDialog::DontUseNativeDialog);
     if (fileName.isEmpty()) return;
     if (!fileName.endsWith(".pdf", Qt::CaseInsensitive)) fileName += ".pdf";
 
-    QString dongTienPhat;
+    QString soPhieu = QString("PT-%1-%2").arg(bookId).arg(QDate::currentDate().toString("yyyyMMdd"));
+    QString ngayLap = QDate::currentDate().toString("dd/MM/yyyy");
+
+    QString rowPhat;
     if (tienPhat > 0) {
-        dongTienPhat = QString(
-            "<p><b>Số ngày trễ:</b> %1 ngày</p>"
-            "<p style='color:#c62828;'><b>Tiền phạt:</b> %2 VND (%1 ngày x 30,000 VND/ngày)</p>"
-        ).arg(soNgayTre).arg(tienPhat, 0, 'f', 0);
+        rowPhat = QString(
+            "<tr><td style='width:35%;padding:6px 0;'>Số ngày trễ hạn:</td>"
+            "    <td style='border-bottom:1px dotted #888;padding:6px 8px;font-weight:bold;'>%1 ngày</td></tr>"
+            "<tr><td style='padding:6px 0;'>Mức phạt:</td>"
+            "    <td style='border-bottom:1px dotted #888;padding:6px 8px;'>30,000 VND / ngày</td></tr>"
+            "<tr><td style='padding:6px 0;font-weight:bold;'>Tổng tiền phạt:</td>"
+            "    <td style='border-bottom:1px solid #111;padding:6px 8px;font-weight:bold;font-size:14px;'>%2 VND</td></tr>"
+        ).arg(soNgayTre).arg(QString::number((long long)tienPhat));
     } else {
-        dongTienPhat = "<p style='color:#2e7d32;'><b>Tiền phạt:</b> Không có (trả đúng/trước hạn)</p>";
+        rowPhat = "<tr><td style='width:35%;padding:6px 0;'>Tiền phạt:</td>"
+                  "    <td style='border-bottom:1px dotted #888;padding:6px 8px;font-style:italic;'>Không có (Trả đúng / trước hạn)</td></tr>";
     }
 
     try {
         QPrinter printer(QPrinter::HighResolution);
         printer.setOutputFormat(QPrinter::PdfFormat);
         printer.setOutputFileName(fileName);
+        printer.setPageSize(QPageSize(QPageSize::A4));
+        printer.setPageMargins(QMarginsF(20, 20, 20, 20), QPageLayout::Millimeter);
 
         QTextDocument doc;
+        doc.setPageSize(printer.pageRect(QPrinter::Point).size());
         doc.setHtml(QString(
-            "<div style='font-family: Arial; padding: 20px; border: 2px solid #2e7d32;'>"
-            "<h2 style='text-align: center; color: #2e7d32;'>PHIẾU XÁC NHẬN TRẢ SÁCH</h2><hr>"
-            "<p><b>Độc giả:</b> %1</p><p><b>SĐT:</b> %2</p><p><b>Địa chỉ:</b> %3</p><hr>"
-            "<p><b>Mã Sách:</b> %4</p><p><b>Ngày Mượn:</b> %5</p><p><b>Hạn Trả:</b> %6</p>"
-            "<p><b>Ngày Thực Trả:</b> %7</p><hr>%8<br>"
-            "<h2 style='text-align: center; color: #c62828;'>*** ĐÃ TRẢ SÁCH ***</h2>"
+            "<html><body style='font-family:\"Times New Roman\",Times,serif;font-size:13px;color:#111;margin:0;padding:0;'>"
+            "<div style='border:2px solid #111;padding:24px 30px;'>"
+            "<div style='border:1px solid #333;padding:20px 24px;'>"
+
+            // Header
+            "<div style='text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;'>"
+            "  <div style='font-size:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;'>THƯ VIỆN</div>"
+            "  <div style='font-size:22px;font-weight:bold;text-transform:uppercase;margin:8px 0 6px;letter-spacing:2px;'>PHIẾU XÁC NHẬN TRẢ SÁCH</div>"
+            "  <table style='width:100%;font-size:12.5px;font-style:italic;color:#333;margin-top:6px;'>"
+            "    <tr><td style='text-align:left;'>Số phiếu: <b>%9</b></td>"
+            "        <td style='text-align:right;'>Ngày lập: <b>%10</b></td></tr>"
+            "  </table>"
             "</div>"
-        ).arg(name, phone, address, bookId, borrowDate, dueDate, returnDate, dongTienPhat));
+
+            // Part I
+            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
+            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>I. THÔNG TIN ĐỘC GIẢ</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
+            "  <tr><td style='width:35%;padding:6px 0;'>Họ và tên:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%1</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Số điện thoại:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%2</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Địa chỉ:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%3</td></tr>"
+            "</table>"
+
+            // Part II
+            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
+            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>II. THÔNG TIN SÁCH TRẢ</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>"
+            "  <tr><td style='width:35%;padding:6px 0;'>Mã sách:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%4</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Tên sách:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%5</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Số lượng:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>1 cuốn</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Ngày mượn:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%6</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Hạn trả:</td>"
+            "      <td style='border-bottom:1px dotted #888;padding:6px 8px;'>%7</td></tr>"
+            "  <tr><td style='padding:6px 0;'>Ngày thực trả:</td>"
+            "      <td style='font-weight:bold;border-bottom:1px dotted #888;padding:6px 8px;'>%8</td></tr>"
+            "</table>"
+
+            // Part III
+            "<div style='font-size:12.5px;font-weight:bold;text-transform:uppercase;"
+            "border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:12px;'>III. TÌNH TRẠNG TRẢ SÁCH</div>"
+            "<table style='width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;'>%11</table>"
+
+            // Khung xác nhận
+            "<div style='border:1px solid #555;background-color:#fafafa;padding:10px 16px;margin-top:10px;"
+            "text-align:center;font-size:13px;font-weight:bold;letter-spacing:1px;'>"
+            "  Đã nhận lại sách &mdash; Xác nhận hoàn tất"
+            "</div>"
+
+            "</div></div></body></html>"
+        ).arg(name, phone, address, bookId, bookName, borrowDate, dueDate, returnDate, soPhieu, ngayLap, rowPhat));
+
         doc.print(&printer);
     } catch (const std::exception& ex) {
-        QMessageBox::critical(this, "Lỗi xuất PDF",
-            QString("Không thể tạo file PDF:\n%1").arg(ex.what()));
+        QMessageBox::critical(this, "Lỗi xuất PDF", QString("Không thể tạo file PDF:\n%1").arg(ex.what()));
     } catch (...) {
-        QMessageBox::critical(this, "Lỗi xuất PDF",
-            "Không thể tạo file PDF do lỗi không xác định. Vui lòng kiểm tra đường dẫn lưu file.");
+        QMessageBox::critical(this, "Lỗi xuất PDF", "Không thể tạo file PDF.");
     }
 }
