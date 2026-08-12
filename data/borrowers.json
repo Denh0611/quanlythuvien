@@ -1,0 +1,242 @@
+[
+    {
+        "address": "dsàdsfds",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-002",
+                "borrowDate": [
+                    1,
+                    8,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    15,
+                    8,
+                    2026
+                ],
+                "fine": 0.0,
+                "returnDate": "1/8/2026"
+            }
+        ],
+        "name": "sdfasà",
+        "phone": "sdfadsf"
+    },
+    {
+        "address": "165/75A1",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-006",
+                "borrowDate": [
+                    2,
+                    7,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    17,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "3/8/2026"
+            },
+            {
+                "bookId": "BK-001",
+                "borrowDate": [
+                    1,
+                    7,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    17,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "3/8/2026"
+            }
+        ],
+        "name": "Danh",
+        "phone": "0939241625"
+    },
+    {
+        "address": "165/75A1",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-007",
+                "borrowDate": [
+                    8,
+                    7,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    22,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "8/8/2026"
+            }
+        ],
+        "name": "Danh",
+        "phone": "093921488"
+    },
+    {
+        "address": "999",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-001",
+                "borrowDate": [
+                    6,
+                    6,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    22,
+                    7,
+                    2026
+                ],
+                "fine": 510000.0,
+                "returnDate": "8/8/2026"
+            }
+        ],
+        "name": "999",
+        "phone": "1234567"
+    },
+    {
+        "address": "adsa",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-002",
+                "borrowDate": [
+                    1,
+                    8,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    5,
+                    8,
+                    2027
+                ],
+                "fine": 0.0,
+                "returnDate": null
+            }
+        ],
+        "name": "boa",
+        "phone": "add"
+    },
+    {
+        "address": "adad",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-005",
+                "borrowDate": [
+                    1,
+                    8,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    5,
+                    8,
+                    2026
+                ],
+                "fine": 240000.0,
+                "returnDate": "13/8/2026"
+            }
+        ],
+        "name": "sad",
+        "phone": "adsada"
+    },
+    {
+        "address": "asdasd",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-004",
+                "borrowDate": [
+                    13,
+                    8,
+                    2026
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    27,
+                    8,
+                    2026
+                ],
+                "fine": 0.0,
+                "returnDate": null
+            }
+        ],
+        "name": "dsd",
+        "phone": "sdasd"
+    },
+    {
+        "address": "ádasd",
+        "email": "",
+        "history": [
+            {
+                "bookId": "BK-001",
+                "borrowDate": [
+                    13,
+                    8,
+                    2022
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    12,
+                    9,
+                    2022
+                ],
+                "fine": 0.0,
+                "returnDate": null
+            },
+            {
+                "bookId": "BK-005",
+                "borrowDate": [
+                    13,
+                    8,
+                    2022
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    12,
+                    9,
+                    2022
+                ],
+                "fine": 0.0,
+                "returnDate": null
+            },
+            {
+                "bookId": "BK-007",
+                "borrowDate": [
+                    13,
+                    8,
+                    2022
+                ],
+                "depositFee": 100000.0,
+                "dueDate": [
+                    12,
+                    9,
+                    2022
+                ],
+                "fine": 0.0,
+                "returnDate": null
+            }
+        ],
+        "name": "sdasdsa",
+        "phone": "ádasdas"
+    }
+]
