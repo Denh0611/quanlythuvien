@@ -1,0 +1,27 @@
+PHAN MEM QUAN LY THU VIEN - HUONG DAN CHAY NHANH
+==================================================
+
+1. YEU CAU
+- Qt 6 (hoac Qt 5) kem module Widgets va PrintSupport
+- CMake >= 3.16
+- Trinh bien dich ho tro C++17 (MSVC / MinGW / GCC / Clang)
+
+2. CACH CHAY NHANH NHAT (khuyen nghi)
+- Mo Qt Creator
+- Chon File > Open File or Project... > chon file CMakeLists.txt
+- Chon bo Kit (Qt phu hop), bam Configure Project
+- Bam nut Run (Ctrl+R) de build va chay
+
+
+3. TAI KHOAN DANG NHAP MAU (data/users.json)
+- admin      / 123456     (quyen Admin)
+- librarian  / 123456     (quyen Librarian)
+
+4. LUU Y VE DU LIEU
+- Du lieu (sach, nguoi muon, tai khoan) luu tai thu muc data/*.json
+  ngay trong thu muc goc cua project, tu cap nhat khi thao tac tren app.
+- Khong can cau hinh database rieng, chi can chay la co du lieu mau san.
+
+5. GHI CHU
+- Neu Qt Creator bao khong tim thay Qt: kiem tra lai Kit da tro dung
+  toi thu muc cai dat Qt (Qt6 hoac Qt5) tren may.
